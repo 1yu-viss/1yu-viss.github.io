@@ -1,7 +1,13 @@
 # 码上笔记 · Hexo 技术博客
 
+**线上地址：https://1yu-viss.github.io** ｜ 仓库：https://github.com/1yu-viss/1yu-viss.github.io
+
 一个已经搭好的 Hexo 8 + Butterfly 静态博客，托管在 GitHub Pages。
 **你只需要 push，构建和发布由 GitHub Actions 自动完成。**
+
+- 首次部署已经跑通（`Deploy Blog` 成功，Hexo 8.1.2 + Butterfly 5.7.3）
+- 若某次 push 后 Actions 里多出一条 **`pages build and deployment` 的红叉**，那是 GitHub 的旧版分支构建在跑，无害；到 Settings → Pages 确认 Source 是 **`GitHub Actions`** 即可让它彻底消失
+- 仓库里还留着脚手架自带的 `.github/dependabot.yml`，会每天检查依赖并提 PR。嫌吵就删掉这个文件
 
 ---
 
