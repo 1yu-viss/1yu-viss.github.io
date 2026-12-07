@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+public/
+.deploy_git/
+.deploy*/
+db.json
+_multiconfig.yml
+
+# 日志
+*.log
+npm-debug.log*
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 主题自身携带的 git 仓库与 CI 配置（主题以普通文件形式提交）
+themes/*/.git/
+themes/*/.github/

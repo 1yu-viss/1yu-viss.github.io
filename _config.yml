@@ -1,0 +1,97 @@
+# Hexo 站点配置
+# 文档: https://hexo.io/zh-cn/docs/configuration
+
+# ---------- 站点信息 ----------
+title: 码上笔记
+subtitle: '在代码与漏洞之间，记一点想法'
+description: '一个记录技术、安全与工程实践的个人博客'
+keywords: '技术博客,CTF,网络安全,编程笔记'
+author: 博主
+language: zh-CN
+timezone: 'Asia/Shanghai'
+
+# ---------- 网址 ----------
+# ★★★ 上线前必改：把 YOURNAME 换成你的 GitHub 用户名 ★★★
+url: https://YOURNAME.github.io
+permalink: posts/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# ---------- 目录 ----------
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: ':lang'
+skip_render:
+  - README.md
+
+# ---------- 写作 ----------
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: true
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# ---------- 首页分页 ----------
+index_generator:
+  path: ''
+  per_page: 8
+  order_by: -date
+
+# ---------- 分类 & 标签 ----------
+default_category: 随笔
+category_map:
+tag_map:
+
+# ---------- 元信息 ----------
+meta_generator: true
+
+# ---------- 日期时间格式 ----------
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# ---------- 分页 ----------
+per_page: 8
+pagination_dir: page
+
+# ---------- 扩展 ----------
+theme: butterfly
+
+# ---------- 本地搜索 ----------
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+  limit: 10000
+
+# ---------- 部署 ----------
+# 留空即可：由 GitHub Actions 自动构建并发布到 GitHub Pages
+deploy:
+  type: ''

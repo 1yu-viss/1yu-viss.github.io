@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" width="1920" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.5" stop-color="#111f3a"/>
+      <stop offset="1" stop-color="#1e2f66"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.12" r="0.55">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8fb6ff" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#0b1220" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b1220" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="800" fill="url(#bg)"/>
+  <rect width="1920" height="800" fill="url(#grid)"/>
+  <rect width="1920" height="800" fill="url(#glowA)"/>
+  <rect width="1920" height="800" fill="url(#glowB)"/>
+
+  <g stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M1180 250 L1120 400 L1180 550" stroke-opacity="0.35"/>
+    <path d="M1420 250 L1480 400 L1420 550" stroke-opacity="0.35"/>
+    <path d="M1300 590 L1270 400 L1300 210" stroke="#22d3ee" stroke-opacity="0.5"/>
+  </g>
+
+  <g fill="#93c5fd">
+    <circle cx="1630" cy="180" r="3" opacity="0.8"/>
+    <circle cx="1710" cy="300" r="2" opacity="0.5"/>
+    <circle cx="260" cy="620" r="2.5" opacity="0.6"/>
+    <circle cx="420" cy="180" r="2" opacity="0.4"/>
+    <circle cx="900" cy="120" r="2" opacity="0.5"/>
+    <circle cx="1540" cy="640" r="3" opacity="0.45"/>
+  </g>
+
+  <rect width="1920" height="800" fill="url(#fade)"/>
+</svg>

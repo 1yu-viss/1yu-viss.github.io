@@ -1,0 +1,405 @@
+# Butterfly 主题配置（覆盖 themes/butterfly/_config.yml 中的同名项）
+# 完整可选项见: https://butterfly.js.org/posts/ceeb73f/
+# 未在此文件出现的配置项，自动沿用主题默认值
+
+# ---------- 导航 ----------
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  fixed: false
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-user
+
+# ---------- 代码块 ----------
+code_blocks:
+  theme: darker
+  macStyle: true
+  height_limit: false
+  word_wrap: false
+  copy: true
+  language: true
+  shrink: false
+  fullpage: false
+
+# ---------- 社交 ----------
+social:
+  fab fa-github: https://github.com/YOURNAME || GitHub || '#24292e'
+  fas fa-envelope: mailto:you@example.com || Email || '#4a7dbe'
+  fas fa-rss: /atom.xml || RSS || '#e8a04c'
+
+# ---------- 图片 ----------
+favicon: /img/favicon.svg
+
+avatar:
+  img: /img/avatar.svg
+  effect: false
+
+disable_top_img: false
+default_top_img: /img/banner.svg
+index_img: /img/banner.svg
+archive_img: /img/banner.svg
+tag_img:
+category_img:
+
+footer_img: false
+
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  default_cover:
+    - /img/cover-1.svg
+    - /img/cover-2.svg
+    - /img/cover-3.svg
+
+error_img:
+  flink: /img/404.svg
+  post_page: /img/404.svg
+
+error_404:
+  enable: false
+
+# ---------- 文章元信息 ----------
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: false
+    label: true
+  post:
+    position: left
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# ---------- 首页 ----------
+index_site_info_top:
+index_top_img_height:
+
+subtitle:
+  enable: true
+  effect: true
+  typed_option:
+  source: false
+  sub:
+    - 记录代码、漏洞与工程实践
+    - 把踩过的坑写成路标
+    - Keep it simple, keep it working
+
+index_layout: 3
+
+index_post_content:
+  method: 3
+  length: 400
+
+# ---------- 文章页 ----------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: false
+  scroll_percent: true
+
+post_copyright:
+  enable: true
+  decode: false
+  author_href:
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+reward:
+  enable: false
+
+post_edit:
+  enable: false
+
+related_post:
+  enable: true
+  limit: 6
+  date_type: created
+
+post_pagination: 1
+
+noticeOutdate:
+  enable: true
+  style: flat
+  limit_day: 365
+  position: top
+  message_prev: 距离上次更新已经过了
+  message_next: 天，文中内容可能已经过时，请注意甄别。
+
+# ---------- 页脚 ----------
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: true
+  custom_text: Powered by <a href="https://hexo.io/">Hexo</a> & <a href="https://butterfly.js.org/">Butterfly</a>
+
+# ---------- 侧边栏 ----------
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description: 一个记录技术与折腾过程的地方
+    button:
+      enable: true
+      icon: fab fa-github
+      text: Follow Me
+      link: https://github.com/YOURNAME
+  card_announcement:
+    enable: true
+    content: 本站文章多为学习笔记，欢迎指正交流。
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+  card_categories:
+    enable: true
+    limit: 8
+    expand: none
+  card_tags:
+    enable: true
+    limit: 40
+    color: false
+    orderby: random
+    order: 1
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY年MM月
+    order: -1
+    limit: 8
+  card_post_series:
+    enable: false
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+    runtime_date: 2026/12/07 00:00:00
+
+# ---------- 右下角按钮 ----------
+readmode: true
+
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: false
+
+rightside_scroll_percent: true
+
+# ---------- 全局 ----------
+anchor:
+  auto_update: false
+  click_to_scroll: false
+
+copy:
+  enable: true
+  copyright:
+    enable: true
+    limit_count: 150
+
+wordcount:
+  enable: false
+
+busuanzi:
+  site_uv: true
+  site_pv: true
+  page_pv: true
+
+# ---------- 数学公式 / 图表（按需开启） ----------
+math:
+  use:
+  per_page: true
+
+mermaid:
+  enable: true
+  code_write: true
+  theme:
+    light: default
+    dark: dark
+  open_in_new_tab: true
+  zoom_pan: true
+
+chartjs:
+  enable: false
+
+# ---------- 搜索：本地搜索，纯静态无需后端 ----------
+search:
+  use: local_search
+  placeholder: 搜索文章…
+  local_search:
+    preload: false
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+    CDN:
+
+# ---------- 分享 ----------
+share:
+  use: sharejs
+  sharejs:
+    sites: wechat,weibo,qq,copy
+
+# ---------- 评论：留空则不显示，接 Giscus 只需填下面几项 ----------
+# 步骤见 README：https://giscus.app 生成 repo_id / category_id 后填入
+comments:
+  use:
+  text: true
+  lazyload: false
+  count: false
+  card_post_count: false
+
+giscus:
+  repo:
+  repo_id:
+  category_id:
+  light_theme: light
+  dark_theme: dark
+  js:
+  option:
+
+# ---------- 统计（留空不启用） ----------
+baidu_analytics:
+google_analytics:
+cloudflare_analytics:
+
+# ---------- 美化 ----------
+theme_color:
+  enable: true
+  main: "#3b82f6"
+  paginator: "#3b82f6"
+  button_hover: "#2563eb"
+  text_selection: "#93c5fd"
+  link_color: "#2563eb"
+  meta_color: "#6b7280"
+  hr_color: "#dbeafe"
+  code_foreground: "#e11d48"
+  code_background: "rgba(59, 130, 246, .08)"
+  toc_color: "#3b82f6"
+  blockquote_padding_color: "#3b82f6"
+  blockquote_background_color: "#3b82f6"
+  scrollbar_color: "#3b82f6"
+  meta_theme_color_light: "ffffff"
+  meta_theme_color_dark: "#0d0d0d"
+
+category_ui: index
+tag_ui: index
+
+rounded_corners_ui: true
+text_align_justify: false
+
+mask:
+  header: true
+  footer: true
+
+preloader:
+  enable: false
+
+enter_transitions: true
+display_mode: light
+
+beautify:
+  enable: false
+
+hr_icon:
+  enable: true
+
+activate_power_mode:
+  enable: false
+
+# ---------- 背景特效（默认关闭，开了会拖慢加载） ----------
+canvas_ribbon:
+  enable: false
+  mobile: false
+canvas_fluttering_ribbon:
+  enable: false
+  mobile: false
+canvas_nest:
+  enable: false
+  mobile: false
+fireworks:
+  enable: false
+  mobile: false
+click_heart:
+  enable: false
+  mobile: false
+clickShowText:
+  enable: false
+  mobile: false
+
+# ---------- 图片灯箱 ----------
+lightbox: fancybox
+
+# ---------- 标签插件 ----------
+series:
+  enable: true
+  orderBy: 'date'
+  order: -1
+  number: true
+
+note:
+  style: flat
+  icons: true
+  border_radius: 3
+  light_bg_offset: 0
+
+# ---------- 其他 ----------
+pjax:
+  enable: false
+
+snackbar:
+  enable: false
+
+instantpage: true
+
+lazyload:
+  enable: false
+  native: false
+  field: site
+
+pwa:
+  enable: false
+
+Open_Graph_meta:
+  enable: true
+  option:
+    twitter_card:
+
+structured_data:
+  enable: false
+
+css_prefix: true
+
+inject:
+  head:
+  bottom:
+
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+  version: true
+  custom_format:
