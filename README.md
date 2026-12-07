@@ -196,6 +196,8 @@ hexo-blog/
 
 | 现象 | 原因与处理 |
 | --- | --- |
+| **`git push` 卡住 / `Failed to connect to github.com:443`** | 国内直连 GitHub 443 会被拦。**本机已配好**：`http.https://github.com.proxy = http://127.0.0.1:7897`（只对 GitHub 生效）。代理软件换了端口就要改这个值；代理关掉时 push 会失败，这是正常的 |
+| 推送时反复要用户名密码 | 用 PAT 当密码，或 `git config --global credential.helper manager` 让 GCM 记住 |
 | Actions 里 `Get Pages site failed` | 没在 Settings → Pages 里把 Source 选成 `GitHub Actions` |
 | 页面 404 | 仓库名与 `url` 配置不一致；或 CI 还在跑，看 Actions 是否绿了 |
 | 样式全丢、图片不显示 | `url` 写错导致资源路径算错，改对再 push |
