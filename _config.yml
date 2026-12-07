@@ -11,8 +11,8 @@ language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # ---------- 网址 ----------
-# ★★★ 上线前必改：把 YOURNAME 换成你的 GitHub 用户名 ★★★
-url: https://YOURNAME.github.io
+# 站点地址（仓库名为 1yu-viss.github.io 时就是这一行，无需改动）
+url: https://1yu-viss.github.io
 permalink: posts/:title/
 permalink_defaults:
 pretty_urls:

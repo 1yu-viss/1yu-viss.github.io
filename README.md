@@ -5,47 +5,39 @@
 
 ---
 
-## 一、开箱前必须改的 3 处占位符
+## 一、已预填好的信息 / 还需要你改的
 
-### 1. 站点地址（`_config.yml`）
+### ✅ 已经填好了：GitHub 用户名 `1yu-viss`
 
-找到这一行，把 `YOURNAME` 换成你的 GitHub 用户名：
+| 位置 | 当前值 |
+| --- | --- |
+| `_config.yml` → `url` | `https://1yu-viss.github.io` |
+| `_config.butterfly.yml` → 社交图标 | `https://github.com/1yu-viss` |
+| `_config.butterfly.yml` → 侧边栏 Follow 按钮 | `https://github.com/1yu-viss` |
+| `source/about/index.md` | 关于页的 GitHub 链接 |
+
+**前提**：GitHub 仓库名必须叫 `1yu-viss.github.io`。如果你用了别的仓库名（比如 `blog`），把 `_config.yml` 改成 `https://1yu-viss.github.io/blog`，否则样式和图片会全部加载失败。
+
+### ⚠️ 建议你改的 3 处
 
 ```yaml
-url: https://YOURNAME.github.io
-```
-
-- 如果仓库名就叫 `<你的用户名>.github.io` → 保持上面这样
-- 如果仓库名是 `blog` 之类的其他名字 → 写成 `https://YOURNAME.github.io/blog`
-
-### 2. 作者名（`_config.yml`）
-
-```yaml
-author: 博主      # 改成你的名字或 ID
-title: 码上笔记   # 站点标题，想换就换
+# _config.yml
+author: 博主            # 改成你的名字或 ID，会显示在页脚和文章版权里
+title: 码上笔记         # 站点标题，想换就换
 subtitle: '在代码与漏洞之间，记一点想法'
 ```
 
-### 3. GitHub 链接（`_config.butterfly.yml`）
-
-这个文件里有 3 处 `YOURNAME`，全部替换：
-
 ```yaml
-social:
-  fab fa-github: https://github.com/YOURNAME || GitHub || '#24292e'
-aside:
-  card_author:
-    button:
-      link: https://github.com/YOURNAME
+# _config.butterfly.yml —— 邮箱
+fab fa-envelope: mailto:you@example.com || Email || '#4a7dbe'
 ```
 
-顺带把 `source/about/index.md` 和 `_config.butterfly.yml` 里的邮箱 `you@example.com` 也改掉。
+`source/about/index.md` 最后也有一行 `邮箱：you@example.com`，顺手一起改。
 
-> 批量替换最快的方式：在项目根目录执行
+> 改完可以用这个命令确认没有漏掉的联系方式：
 > ```bash
-> grep -rn "YOURNAME" . --include="*.yml" --include="*.md"
+> grep -rn "you@example.com" . --include="*.yml" --include="*.md"
 > ```
-> 改完再跑一次，确认没有残留。
 
 ---
 
@@ -66,7 +58,7 @@ aside:
 cd hexo-blog
 
 # 换成你自己的仓库地址
-git remote add origin https://github.com/YOURNAME/YOURNAME.github.io.git
+git remote add origin https://github.com/1yu-viss/1yu-viss.github.io.git
 
 git branch -M main
 git push -u origin main
@@ -77,7 +69,7 @@ git push -u origin main
 | 方式 | 做法 |
 | --- | --- |
 | **Personal Access Token（推荐）** | GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token，勾选 `repo` 权限。推送时用户名填 GitHub 用户名，**密码栏粘贴 token** |
-| SSH key | `ssh-keygen -t ed25519 -C "邮箱"` 生成后，把 `~/.ssh/id_ed25519.pub` 内容加到 GitHub → Settings → SSH and GPG keys，然后把远端地址换成 `git@github.com:YOURNAME/YOURNAME.github.io.git` |
+| SSH key | `ssh-keygen -t ed25519 -C "邮箱"` 生成后，把 `~/.ssh/id_ed25519.pub` 内容加到 GitHub → Settings → SSH and GPG keys，然后把远端地址换成 `git@github.com:1yu-viss/1yu-viss.github.io.git` |
 | Git Credential Manager | Windows 装了 Git 通常自带，首次推送会弹浏览器登录，登录一次以后都不用再输 |
 
 token 建议用 `git config --global credential.helper manager` 让它记住，别每推一次都贴一遍。
@@ -93,7 +85,7 @@ token 建议用 `git config --global credential.helper manager` 让它记住，�
 仓库顶部 **Actions** 标签页能看到 `Deploy Blog` 在跑，绿了就说明发布成功。
 首次大约 2 分钟，之后每次 push 都会自动重新构建。
 
-地址：`https://YOURNAME.github.io`（DNS 生效偶尔要等几十秒到几分钟）
+地址：`https://1yu-viss.github.io`（DNS 生效偶尔要等几十秒到几分钟）
 
 ---
 
@@ -161,7 +153,7 @@ comments:
   use: giscus        # ← 原来是空的，改成 giscus
 
 giscus:
-  repo: YOURNAME/YOURNAME.github.io
+  repo: 1yu-viss/1yu-viss.github.io
   repo_id: R_xxxxxxxx        # giscus.app 给的
   category_id: DIC_xxxxxxx   # giscus.app 给的
 ```
@@ -172,7 +164,7 @@ giscus:
 
 ## 五、可选：自定义域名
 
-1. 域名商处加一条 CNAME 记录指向 `YOURNAME.github.io`
+1. 域名商处加一条 CNAME 记录指向 `1yu-viss.github.io`
 2. 仓库 Settings → Pages → Custom domain 填入域名
 3. 把 `_config.yml` 的 `url` 改成 `https://你的域名`
 4. 在 `source/` 下新建一个名为 `CNAME` 的文件（无扩展名），内容只写一行域名

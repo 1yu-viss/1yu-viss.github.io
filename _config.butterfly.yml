@@ -29,7 +29,7 @@ code_blocks:
 
 # ---------- 社交 ----------
 social:
-  fab fa-github: https://github.com/YOURNAME || GitHub || '#24292e'
+  fab fa-github: https://github.com/1yu-viss || GitHub || '#24292e'
   fas fa-envelope: mailto:you@example.com || Email || '#4a7dbe'
   fas fa-rss: /atom.xml || RSS || '#e8a04c'
 
@@ -167,7 +167,7 @@ aside:
       enable: true
       icon: fab fa-github
       text: Follow Me
-      link: https://github.com/YOURNAME
+      link: https://github.com/1yu-viss
   card_announcement:
     enable: true
     content: 本站文章多为学习笔记，欢迎指正交流。

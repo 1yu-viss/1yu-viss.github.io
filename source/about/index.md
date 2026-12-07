@@ -32,7 +32,7 @@ comments: false
 
 ## 联系
 
-- GitHub：[YOURNAME](https://github.com/YOURNAME)
+- GitHub：[1yu-viss](https://github.com/1yu-viss)
 - 邮箱：you@example.com
 
 有问题欢迎提 issue 或邮件，看到会回。文章内容若有错误，也请直接指出，改就是了。
