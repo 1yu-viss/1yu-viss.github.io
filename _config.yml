@@ -44,6 +44,10 @@ post_asset_folder: true
 relative_link: false
 future: true
 syntax_highlighter: highlight.js
+# 图片路径：postAsset 让文章里的 ![](x.png) 能自动指向同名资源文件夹
+marked:
+  prependRoot: true
+  postAsset: true
 highlight:
   enable: true
   line_number: true

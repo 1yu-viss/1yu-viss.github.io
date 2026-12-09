@@ -137,6 +137,38 @@ git push
 
 就这样。剩下的交给 Actions。
 
+### 用 HexoHub 这类图形工具写作（可选）
+
+如果装了 HexoHub / 其他 Hexo 桌面客户端，在软件里把项目目录选成：
+
+```
+C:\Users\36331\WorkBuddy\办公\hexo-blog
+```
+
+下面几件事已经为本项目改好了，用工具时不用再操心：
+
+**1. 中文标题可以直接当文件名。** 以前中文文件名会生成 `/%E4%BD%BF%E7%94%A8...` 这种百分号 URL，现在 `scripts/slug-zh.js` 会在生成时自动转拼音：
+
+| 你新建的文章文件名 | 实际 URL |
+| --- | --- |
+| `使用 HexoHub 搭建博客.md` | `/posts/shi-yong-hexohub-da-jian-bo-ke/` |
+| `git-command-cheatsheet.md` | `/posts/git-command-cheatsheet/`（英文原名不动） |
+
+页面上显示的标题仍是中文（front-matter 里的 `title`），只有地址变了。
+
+**2. 图片拖进编辑框就能用。** `post_asset_folder` 和 `marked.postAsset` 都开着，图片会复制到同名资源文件夹，两种写法都能正确输出路径：
+
+```markdown
+![](demo.png)                → /posts/<slug>/demo.png
+{% asset_img demo.png %}     → /posts/<slug>/demo.png
+```
+
+**3. 别用它界面上的「生成并推送 / 部署」按钮。** 那个按钮要求项目安装 `hexo-deployer-git`，本项目**故意没装**——发布走 GitHub Actions，装了两条发布链路会打架（最坏情况是把 `public/` 推到 `main` 覆盖掉源码）。写完按上面的「发布」那三步 `git push` 就行。
+
+**4. 它的「配置管理」页少碰。** 图形化保存会重写 `_config.yml`，可能丢掉注释和 `marked` 段。真要改，先 `git commit`，改完 `git diff _config.yml` 对一眼，不对就 `git checkout -- _config.yml` 还原。
+
+> 工具执行 `hexo` 命令依赖本地的 `node_modules`（已经装好），npm 源已在 `.npmrc` 指向淘宝镜像，它内部触发安装时不会卡。
+
 ### 只改样式不改内容
 
 - 站点级（标题、网址、每页篇数、永久链接）：`_config.yml`
@@ -189,6 +221,7 @@ hexo-blog/
 │   ├── tags/                 标签页
 │   └── img/                  图片（banner / cover / avatar / favicon，都是 SVG）
 ├── scaffolds/post.md         新建文章的模板
+├── scripts/slug-zh.js        中文文件名 → 拼音 URL（生成时自动执行）
 ├── themes/butterfly/         主题（已提交进仓库，CI 无需额外拉取）
 ├── _config.yml               站点配置
 ├── _config.butterfly.yml     主题配置
@@ -209,7 +242,8 @@ hexo-blog/
 | 页面 404 | 仓库名与 `url` 配置不一致；或 CI 还在跑，看 Actions 是否绿了 |
 | 样式全丢、图片不显示 | `url` 写错导致资源路径算错，改对再 push |
 | 本地 `npx hexo server` 报错 | 先 `npm install` 装依赖；版本不对就删 `node_modules` 和 `package-lock.json` 重装 |
-| 中文标题 URL 很长 | 正常现象（会被编码）。想改短可装 `hexo-abbrlink`，或在文章 front-matter 里加 `permalink: /posts/自定义英文/` |
+| 中文标题 URL 很长 | 已自动解决：`scripts/slug-zh.js` 会把中文文件名转拼音。若某篇想固定链接，在 front-matter 里加 `permalink: /posts/自定义英文/`（优先级最高） |
+| 图片显示为 `/demo.png` 找不到 | `_config.yml` 里 `marked.postAsset` 必须为 `true`（本项目已设），否则资源文件夹的相对路径会算成根目录 |
 | 想把仓库改名 | 改名后记得同步改 `_config.yml` 的 `url` |
 
 ---
