@@ -132,10 +132,23 @@ npx hexo server        # http://localhost:4000
 ```bash
 git add .
 git commit -m "post: 新增文章"
+```
+
+然后推送。**推荐直接双击 / 运行 `push.cmd`**，它会按「直连 → 代理 → 再直连」的顺序自动重试，不用管代理开没开：
+
+```bash
+.\push.cmd
+```
+
+手动推送也行：
+
+```bash
 git push
 ```
 
 就这样。剩下的交给 Actions。
+
+> GitHub 这一段链路会间歇性抽风：直连可能被拦（超时），走代理可能被中途掐断（`unexpected eof while reading`）。两种都是瞬时的，所以别急着改配置，重试往往就好了 —— `push.cmd` 干的就是这件事。
 
 ### 用 HexoHub 这类图形工具写作（可选）
 
@@ -222,6 +235,7 @@ hexo-blog/
 │   └── img/                  图片（banner / cover / avatar / favicon，都是 SVG）
 ├── scaffolds/post.md         新建文章的模板
 ├── scripts/slug-zh.js        中文文件名 → 拼音 URL（生成时自动执行）
+├── push.cmd                  一键推送（直连失败自动切代理重试）
 ├── themes/butterfly/         主题（已提交进仓库，CI 无需额外拉取）
 ├── _config.yml               站点配置
 ├── _config.butterfly.yml     主题配置
@@ -235,8 +249,9 @@ hexo-blog/
 
 | 现象 | 原因与处理 |
 | --- | --- |
-| **`git push` 卡住 / `Failed to connect to github.com:443`** | 国内直连 GitHub 443 会被拦，**这是本仓库的既定前提：写博客时把代理开着**。本机已配好 `http.https://github.com.proxy = http://127.0.0.1:7897`（只对 GitHub 生效，不影响其他仓库）。代理软件若改了端口，同步改这个值：`git config --global http.https://github.com.proxy http://127.0.0.1:新端口` |
-| **`schannel: failed to receive handshake`** | Windows 原生 TLS 后端在代理链路上握手不稳定。本机已切到 `git config --global http.sslBackend openssl`（实测 5/5 成功，schannel 只有 2/3） |
+| **`git push` 卡住 / `Failed to connect to github.com:443`** | 直连被拦。用 `.\push.cmd` 会自动切到本机代理 `127.0.0.1:7897`（Clash Verge）重试。代理软件改了端口就改 `push.cmd` 里那一行 |
+| **`TLS connect error ... unexpected eof while reading`** | 走代理时隧道被中途掐断，节点抖动。纯网络问题，重试即可；`push.cmd` 会自动换直连再试 |
+| **`schannel: failed to receive handshake`** | Windows 原生 TLS 后端握手不稳定。本机已切到 `git config --global http.sslBackend openssl`（实测 5/5 成功，schannel 只有 2/3） |
 | 推送时反复要用户名密码 | 用 PAT 当密码，或 `git config --global credential.helper manager` 让 GCM 记住 |
 | Actions 里 `Get Pages site failed` | 没在 Settings → Pages 里把 Source 选成 `GitHub Actions` |
 | 页面 404 | 仓库名与 `url` 配置不一致；或 CI 还在跑，看 Actions 是否绿了 |
