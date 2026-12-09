@@ -129,24 +129,31 @@ npx hexo server        # http://localhost:4000
 
 ### 发布
 
+改完文章后，**一条命令就够了**：
+
 ```bash
-git add .
-git commit -m "post: 新增文章"
+.\publish.cmd "post: 新增文章"
 ```
 
-然后推送。**推荐直接双击 / 运行 `push.cmd`**，它会按「直连 → 代理 → 再直连」的顺序自动重试，不用管代理开没开：
+它做三件事：`git add -A` → 提交 → 推送（推送内部调用 `push.cmd`，直连失败会自动切代理重试）。引号里的提交说明可以随便写，不写就自动用 `update: 日期 时间`。
+
+如果你习惯自己 commit，那就只推：
 
 ```bash
 .\push.cmd
 ```
 
-手动推送也行：
+等价于手动执行：
 
 ```bash
+git add -A
+git commit -m "post: 新增文章"
 git push
 ```
 
 就这样。剩下的交给 Actions。
+
+> **改文件 ≠ 提交。** 直接 `git push` 只会推已有的 commit，工作区里的改动不会上网 —— 这就是 `push.cmd` 会提示 `Everything up-to-date` 的原因，那种情况要用 `publish.cmd`。
 
 > GitHub 这一段链路会间歇性抽风：直连可能被拦（超时），走代理可能被中途掐断（`unexpected eof while reading`）。两种都是瞬时的，所以别急着改配置，重试往往就好了 —— `push.cmd` 干的就是这件事。
 
@@ -236,6 +243,7 @@ hexo-blog/
 ├── scaffolds/post.md         新建文章的模板
 ├── scripts/slug-zh.js        中文文件名 → 拼音 URL（生成时自动执行）
 ├── push.cmd                  一键推送（直连失败自动切代理重试）
+├── publish.cmd               一键发布（提交 + 推送）
 ├── themes/butterfly/         主题（已提交进仓库，CI 无需额外拉取）
 ├── _config.yml               站点配置
 ├── _config.butterfly.yml     主题配置

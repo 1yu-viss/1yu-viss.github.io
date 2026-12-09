@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.svg text eol=lf
+
+# Windows 批处理必须是 CRLF，否则 cmd 解析会出错
+*.cmd text eol=crlf
+*.bat text eol=crlf

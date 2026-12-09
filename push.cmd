@@ -7,6 +7,14 @@ cd /d "%~dp0"
 setlocal
 set BRANCH=main
 
+set DIRTY=0
+for /f "delims=" %%i in ('git status --porcelain') do set DIRTY=1
+if "%DIRTY%"=="1" (
+  echo WARNING: uncommitted changes found. They will NOT be pushed.
+  echo         Use publish.cmd instead if you want them committed.
+  echo.
+)
+
 echo [1/3] direct connection ...
 git -c http.proxy= -c https.proxy= push origin %BRANCH%
 if not errorlevel 1 goto ok
