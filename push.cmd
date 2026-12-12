@@ -1,4 +1,6 @@
 @echo off
+REM Use UTF-8 so Chinese output displays correctly in the console.
+chcp 65001 >nul 2>&1
 REM Push the blog to GitHub.
 REM   attempt 1: direct (explicitly clearing every proxy setting)
 REM   attempt 2: via local proxy 127.0.0.1:7897 (Clash Verge)

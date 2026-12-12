@@ -1,4 +1,6 @@
 @echo off
+REM Use UTF-8 so Chinese commit messages display correctly in the console.
+chcp 65001 >nul 2>&1
 REM Publish the blog: stage everything, commit, then push.
 REM
 REM   publish.cmd                -> commit message "update: <date time>", then waits for a key
