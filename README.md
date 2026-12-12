@@ -174,7 +174,7 @@ git push
 如果装了 HexoHub / 其他 Hexo 桌面客户端，在软件里把项目目录选成：
 
 ```
-C:\Users\36331\WorkBuddy\办公\hexo-blog
+C:\hexo-blog
 ```
 
 **安装**：双击下载好的 `HexoHub-Electron-Windows-Setup-4.0.0.exe`。安装包未签名，Windows 会弹「SmartScreen 已阻止」→ 点**更多信息** → **仍要运行**。
