@@ -1,11 +1,16 @@
 @echo off
-REM Push the blog to GitHub, trying direct first and falling back to the
-REM local proxy (Clash Verge default 127.0.0.1:7897).
-REM Both routes can fail transiently (TLS EOF / connect timeout), so we retry.
+REM Push the blog to GitHub.
+REM   attempt 1: direct (explicitly clearing every proxy setting)
+REM   attempt 2: via local proxy 127.0.0.1:7897 (Clash Verge)
+REM   attempt 3: direct again
+REM GitHub access is flaky here: direct can be blocked, proxy can drop mid-handshake.
+REM A retry usually fixes it, so no config change is needed.
 
 cd /d "%~dp0"
 setlocal
 set BRANCH=main
+set DIRECT=-c http.proxy= -c https.proxy= -c http.https://github.com.proxy=
+set VIA_PROXY=-c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 -c http.https://github.com.proxy=http://127.0.0.1:7897
 
 set DIRTY=0
 for /f "delims=" %%i in ('git status --porcelain') do set DIRTY=1
@@ -16,23 +21,23 @@ if "%DIRTY%"=="1" (
 )
 
 echo [1/3] direct connection ...
-git -c http.proxy= -c https.proxy= push origin %BRANCH%
+git %DIRECT% push origin %BRANCH%
 if not errorlevel 1 goto ok
 
 echo.
 echo [2/3] via local proxy 127.0.0.1:7897 ...
-git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push origin %BRANCH%
+git %VIA_PROXY% push origin %BRANCH%
 if not errorlevel 1 goto ok
 
 echo.
 echo [3/3] direct connection, one more try ...
-git -c http.proxy= -c https.proxy= push origin %BRANCH%
+git %DIRECT% push origin %BRANCH%
 if not errorlevel 1 goto ok
 
 echo.
 echo FAILED: all three attempts failed.
-echo   - is the proxy running? check the port: netstat -ano ^| findstr 7897
-echo   - if the proxy port changed, edit this file
+echo   - if the proxy is not running, that is fine, direct should still work
+echo   - check the proxy port: netstat -ano ^| findstr 7897
 exit /b 1
 
 :ok
