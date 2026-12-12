@@ -129,15 +129,27 @@ npx hexo server        # http://localhost:4000
 
 ### 发布
 
-改完文章后，**一条命令就够了**：
+改完文章后有**三种方式**，任选一种：
+
+**① 双击（最省事，不用碰命令行）**
+
+在资源管理器里双击项目根目录的 `publish.cmd`。它会提交、推送，窗口停住让你看结果，按任意键关闭。提交说明自动用 `update: 日期 时间`。
+
+**② 命令行，带自己的提交说明**
 
 ```bash
 .\publish.cmd "post: 新增文章"
 ```
 
-它做三件事：`git add -A` → 提交 → 推送（推送内部调用 `push.cmd`，直连失败会自动切代理重试）。引号里的提交说明可以随便写，不写就自动用 `update: 日期 时间`。
+它做三件事：`git add -A` → 提交 → 推送（推送内部调用 `push.cmd`，直连失败会自动切代理重试）。
 
-如果你习惯自己 commit，那就只推：
+**③ 在 HexoHub 里点按钮**
+
+先点 **生成**，再点 **推送**（等价于 `hexo generate` + `git push`）。
+
+> ⚠️ 别点「**部署**」和「**一键发布**」：它们调用 `hexo deploy`，需要 `hexo-deployer-git`，本项目刻意没装（发布走 Actions）。点了会报 `Deployer not found`，无害但没用。
+
+如果你习惯自己 commit，也可以只推：
 
 ```bash
 .\push.cmd
@@ -164,6 +176,19 @@ git push
 ```
 C:\Users\36331\WorkBuddy\办公\hexo-blog
 ```
+
+**安装**：双击下载好的 `HexoHub-Electron-Windows-Setup-4.0.0.exe`。安装包未签名，Windows 会弹「SmartScreen 已阻止」→ 点**更多信息** → **仍要运行**。
+
+**界面上哪些按钮能用**：
+
+| 按钮 | 实际做什么 | 状态 |
+| --- | --- | --- |
+| 新建文章 / 编辑 / 拖入图片 | 生成 md、实时预览、图片进资源文件夹 | ✅ 可用 |
+| 启动服务 | 等价 `hexo server`（4000 端口） | ✅ 可用 |
+| 生成 | 等价 `hexo generate` | ✅ 可用 |
+| 推送 | 等价 `git push` | ✅ 可用（已修好代理挡路问题） |
+| **部署 / 一键发布** | 走 `hexo deploy`，需要 `hexo-deployer-git` | ❌ 会报 `Deployer not found` |
+| Hexo 配置 | 图形化改 `_config.yml` | ⚠️ 会重写整个文件，尽量别用 |
 
 下面几件事已经为本项目改好了，用工具时不用再操心：
 
@@ -257,8 +282,10 @@ hexo-blog/
 
 | 现象 | 原因与处理 |
 | --- | --- |
-| **`git push` 卡住 / `Failed to connect to github.com:443`** | 直连被拦。用 `.\push.cmd` 会自动切到本机代理 `127.0.0.1:7897`（Clash Verge）重试。代理软件改了端口就改 `push.cmd` 里那一行 |
+| **`git push` 卡住 / `Failed to connect to github.com:443`** | 直连被拦。用 `.\push.cmd` 会自动切到本机代理 `127.0.0.1:7897`（Clash Verge）重试。代理软件改了端口就改 `push.cmd` 里 `VIA_PROXY` 那一行 |
 | **`TLS connect error ... unexpected eof while reading`** | 走代理时隧道被中途掐断，节点抖动。纯网络问题，重试即可；`push.cmd` 会自动换直连再试 |
+| **代理开着反而全部失败，报 `over proxy 127.0.0.1`** | 全局配置里若有 `http.https://github.com.proxy`，它会**覆盖并挡住直连**。本机已删除该配置（默认直连，失败才切代理）。若再次出现：`git config --global --unset http.https://github.com.proxy` |
+| **HexoHub 点「部署 / 一键发布」报 `Deployer not found`** | 这个项目发布走 Actions，没装 `hexo-deployer-git`。改用「生成」+「推送」两个按钮，或直接双击 `publish.cmd` |
 | **`schannel: failed to receive handshake`** | Windows 原生 TLS 后端握手不稳定。本机已切到 `git config --global http.sslBackend openssl`（实测 5/5 成功，schannel 只有 2/3） |
 | 推送时反复要用户名密码 | 用 PAT 当密码，或 `git config --global credential.helper manager` 让 GCM 记住 |
 | Actions 里 `Get Pages site failed` | 没在 Settings → Pages 里把 Source 选成 `GitHub Actions` |
